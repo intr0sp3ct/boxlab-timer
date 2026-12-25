@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BoxLab Timer — Free Boxing, HIIT &amp; Focus Timer</title>
+  <meta name="description" content="BoxLab Timer is a free round timer for boxing, HIIT, Tabata and focus. No ads, no sign-up, nothing to buy.">
+  <link rel="icon" href="./assets/logo.png" type="image/png">
+  <style>
+    @font-face {
+      font-family: "Antonio";
+      src: url("./assets/Antonio-VariableFont_wght.ttf") format("truetype");
+      font-weight: 100 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Space Mono";
+      src: url("./assets/SpaceMono-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Space Mono";
+      src: url("./assets/SpaceMono-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-display: swap;
+    }
+    :root {
+      --black: #000000;
+      --panel: #0c0c0c;
+      --ink: #f5f0e1;
+      --muted: rgba(245, 240, 225, 0.68);
+      --green: #009A4E;
+      --green-bright: #3bd07a;
+      --line: rgba(255, 255, 255, 0.16);
+      --stone: #f5f0e1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { margin: 0; padding: 0; background: var(--black); color: var(--ink); }
+    body {
+      font-family: "Space Mono", ui-monospace, monospace;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; height: auto; display: block; }
+    a { color: var(--green); }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(0, 0, 0, 0.92);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-family: "Antonio", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 22px;
+    }
+    .brand img { width: 32px; height: 32px; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; justify-content: flex-end; }
+    nav a {
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--muted);
+    }
+    nav a:hover, nav a:focus-visible { color: var(--green); }
+    .kicker {
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin: 0 0 12px;
+    }
+    h1, h2, h3 {
+      font-family: "Antonio", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 0.98;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    h1 { font-size: clamp(48px, 7vw, 84px); }
+    h2 { font-size: clamp(32px, 5vw, 52px); }
+    h3 { font-size: 26px; letter-spacing: 0.04em; }
+    .lede { color: var(--muted); max-width: 38em; margin: 18px 0 0; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: center;
+      padding: 56px 0 40px;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-family: "Space Mono", monospace;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--green); color: #04140b; }
+    .btn-primary:hover { background: var(--green-bright); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(245, 240, 225, 0.38);
+    }
+    .btn-soon { color: var(--muted); cursor: default; }
+    .install {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 36em;
+    }
+    .install strong {
+      display: block;
+      color: var(--ink);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .hero-phones {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 18px;
+    }
+    .hero-phones img {
+      width: min(240px, 46%);
+      border-radius: 28px;
+    }
+    .hero-phones .light { transform: translateY(18px); }
+    section { padding: 28px 0 12px; }
+    .section-head { margin-bottom: 22px; }
+    .shots {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 16px;
+    }
+    figure { margin: 0; }
+    figure img {
+      width: 100%;
+      border-radius: 22px;
+      background: #050505;
+    }
+    figcaption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      padding: 20px 18px 18px;
+      min-height: 168px;
+    }
+    .card p { margin: 10px 0 0; color: var(--muted); font-size: 14px; }
+    .num {
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+    }
+    .banner {
+      margin: 36px 0 8px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 36px 28px;
+      display: grid;
+      grid-template-columns: 1.2fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    .banner p { color: var(--muted); margin: 12px 0 0; }
+    footer {
+      border-top: 1px solid var(--line);
+      margin-top: 48px;
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--green); }
+    .foot-links { display: flex; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 36px; }
+      .hero-phones { margin-top: 8px; }
+      .hero-phones .light { transform: none; }
+      .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .banner { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(1160px, calc(100% - 28px)); }
+      .nav-inner { align-items: flex-start; flex-direction: column; padding: 14px 0; gap: 10px; }
+      nav { justify-content: flex-start; gap: 14px; }
+      h1 { font-size: 52px; }
+      .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+      .features { grid-template-columns: 1fr; }
+      .hero-phones img { width: min(168px, 46%); border-radius: 22px; }
+      .banner { padding: 26px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.webp" width="32" height="32" alt="">
+        BOXLAB TIMER
+      </a>
+      <nav aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#screens">Screens</a>
+        <a href="#download">Download</a>
+        <a href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <p class="kicker">Pure Type Timer · Free forever</p>
+        <h1>Built for boxing, HIIT &amp; focus.</h1>
+        <p class="lede">A free round timer for boxing, HIIT, Tabata and focus. Huge, clean numbers you can read from across the gym. No ads, no sign-up, nothing to buy.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6834957986">Download on the App Store</a>
+          <!-- ANDROID_APK_URL: when the signed APK is on GitHub Releases, set this href to that .apk URL, change the label to "Download Android APK", and remove aria-disabled and btn-soon. -->
+          <a class="btn btn-ghost btn-soon" href="#download" aria-disabled="true">Android APK (Coming Soon)</a>
+        </div>
+        <p class="install"><strong>How to install on Android</strong>Tap Download, then allow “Install unknown apps” when Android asks.</p>
+      </div>
+      <div class="hero-phones">
+        <img src="./assets/timer-dark.webp" width="600" height="1220" alt="BoxLab Timer round timer in Obsidian Dark">
+        <img class="light" src="./assets/timer-warm-light.webp" width="600" height="1220" alt="BoxLab Timer round timer in Warm Stone Light">
+      </div>
+    </div>
+
+    <section id="screens">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Screens</p>
+          <h2>BoxLab Timer 3.0</h2>
+        </div>
+        <div class="shots">
+          <figure>
+            <img src="./assets/timer-dark.webp" width="600" height="1220" alt="Round timer setup in Obsidian Dark">
+            <figcaption>Timer · Dark</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/running-dark.webp" width="600" height="1220" alt="Live round with mid-round plus and minus 30 seconds">
+            <figcaption>Live controls</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/home-health-dark.webp" width="600" height="1220" alt="Home with readiness, streaks, sleep and meals">
+            <figcaption>Health &amp; meals</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/saved-dark.webp" width="600" height="1220" alt="Saved timers and classes">
+            <figcaption>Saved &amp; classes</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/calendar-dark.webp" width="600" height="1220" alt="Training calendar with workout and focus sessions">
+            <figcaption>Calendar</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/timer-warm-light.webp" width="600" height="1220" alt="Round timer in Warm Stone Light">
+            <figcaption>Warm Stone Light</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Features</p>
+          <h2>Everything in the round.</h2>
+        </div>
+        <div class="features">
+          <article class="card">
+            <div class="num">01</div>
+            <h3>Round &amp; Interval Timer</h3>
+            <p>Set work, rest and rounds with simple steppers. Same rounds or custom rounds, plus −30s or +30s mid-round.</p>
+          </article>
+          <article class="card">
+            <div class="num">02</div>
+            <h3>Saved Presets &amp; Classes</h3>
+            <p>Save timers and classes in one list. Start a preset in one tap, and share or import timers and classes.</p>
+          </article>
+          <article class="card">
+            <div class="num">03</div>
+            <h3>Health &amp; Daily Check-In</h3>
+            <p>Readiness from Apple Health and Android Health Connect, workout and focus streaks, last night’s sleep, and meal logging.</p>
+          </article>
+          <article class="card">
+            <div class="num">04</div>
+            <h3>Obsidian Dark &amp; Warm Stone Light</h3>
+            <p>The Pure Type design in Dark and Warm Stone Light, with huge round numbers and less clutter.</p>
+          </article>
+          <article class="card">
+            <div class="num">05</div>
+            <h3>AirPlay / Multi-Device</h3>
+            <p>Put the timer on a TV with AirPlay or Screen Mirroring on iOS (TV casting coming soon to Android). Layouts for iPhone, iPad, iPhone Duo, and Apple Watch.</p>
+          </article>
+          <article class="card">
+            <div class="num">06</div>
+            <h3>Free Forever — No Ads or Accounts</h3>
+            <p>No ads, no sign-up, no in-app purchases. No analytics, no tracking, and no accounts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="wrap banner">
+        <div>
+          <p class="kicker">Download</p>
+          <h2>Free on iPhone. Android soon.</h2>
+          <p>Get BoxLab Timer on the App Store. The Android APK will be posted on GitHub Releases.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6834957986">Download on the App Store</a>
+          <!-- ANDROID_APK_URL: same GitHub Releases .apk URL as the hero button. -->
+          <a class="btn btn-ghost btn-soon" href="#download" aria-disabled="true">Android APK (Coming Soon)</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© 2026 The Boxing Lab · BoxLab Timer</div>
+      <div class="foot-links">
+        <a href="./support.html">Support</a>
+        <a href="./privacy-policy.html">Privacy</a>
+        <a href="https://x.com/intr0sp3ct" target="_blank" rel="noopener">X (@intr0sp3ct)</a>
+        <a href="https://www.instagram.com/sarmel.boxing/" target="_blank" rel="noopener">Instagram (@sarmel.boxing)</a>
+        <a href="https://github.com/intr0sp3ct/boxlab-timer" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
